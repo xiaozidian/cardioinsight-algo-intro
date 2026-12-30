@@ -54,7 +54,7 @@ main>section,#index,#workstation {scroll-margin-top:88px}
 .heading p {max-width:min(58ch,54%);font-size:17px}
 #clinical {background:var(--white)}
 #clinical-title {text-wrap:wrap}
-#clinical-title span,.auc-guide h3 span {white-space:nowrap}
+#clinical-title span {white-space:nowrap}
 .link {display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--pine);font-weight:600}
 .link:hover,.deck:hover,nav a[aria-current],nav a:hover {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .reveal.waiting {opacity:0;transform:translateY(16px)}
@@ -211,14 +211,8 @@ h1 b {font:600 1.19em/1 var(--data);color:var(--gold)}
 .spot small {font-size:14px;color:var(--body)}
 
 /* Full-width clinical index */
-.auc-guide {display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,26%);align-items:center;gap:36px;padding:26px 32px;background:var(--white);border-left:3px solid var(--gold);margin-bottom:32px}
-.auc-guide h3 {font:600 clamp(18px,1.65vw,23px)/1.45 var(--sans);margin-bottom:10px}
-.auc-guide p {font-size:15px;max-width:100%}
-.auc-guide p+p {margin-top:4px}
-.auc-guide b,.equivalent strong {font-family:var(--data);color:var(--pine)}
-.equivalent {border-left:1px solid var(--line);padding-left:32px;color:var(--body);font-size:14px}
-.equivalent strong {display:block;font-size:clamp(23px,2.1vw,30px);line-height:1.25;margin:6px 0;white-space:nowrap}
-.equivalent i {font:500 .82em var(--sans);color:var(--amber)}
+.auc-brief {padding:14px 20px;background:var(--white);border-left:3px solid var(--gold);margin-bottom:24px;font-size:14.5px;color:var(--body);max-width:none}
+.auc-brief b {color:var(--pine);font-weight:600}
 .atlas-tools,.result-line {display:flex;gap:16px;align-items:center;justify-content:space-between}
 .segment {display:inline-flex;gap:4px;background:var(--soft);border-radius:10px;padding:4px;max-width:100%}
 .segment button {border-radius:7px;font-size:15px;line-height:1.45;padding:10px 18px;color:var(--body);font-weight:500}
@@ -399,8 +393,6 @@ footer p {font-size:15px}
   #viewer {gap:4%;grid-template-columns:minmax(0,1fr) 28%}
 }
 @media (max-width:1000px) {
-  .auc-guide {gap:22px;padding:20px 22px}
-  .equivalent {padding-left:20px}
   .domain-list button {padding-inline:5px;font-size:13px;gap:4px}
   .segment button {padding-inline:12px;font-size:14px}
   .taxonomy-table tr :is(td,th) {padding:14px 9px}
@@ -414,8 +406,7 @@ footer p {font-size:15px}
   .auc-val,.taxonomy-table .auc44 {font-size:17px}
 }
 @media (max-width:800px) {
-  .auc-guide {display:block}
-  .equivalent {border:0;border-top:1px solid var(--line);padding:14px 0 0;margin-top:14px}
+  .auc-brief {padding:12px 16px;font-size:13.5px}
   .atlas-tools {flex-direction:column;gap:10px}
   .segment,.search {width:100%;max-width:none}
   .segment button {flex:auto;padding-inline:6px}
@@ -568,8 +559,8 @@ footer p {font-size:15px}
         </div>
       </div>
       <dl class="facts">
-        <div><dt>国际公开 12 导联基准 · <span data-unit-label>ROC-AUC</span> <span>全量 71 类 / 诊断 44 类</span></dt>
-          <dd><span data-score>0.9254</span> <i>/</i> <span data-score>0.9352</span></dd></div>
+        <div><dt>国际公开 12 导联基准 · 等价判别率 <span>全量 71 类 / 诊断 44 类</span></dt>
+          <dd>92.54% <i>/</i> 93.52%</dd></div>
         <div><dt>全天长程纯自动初筛 · <span>心搏检出 / 室早查准率</span></dt>
           <dd>99.87% <i>/</i> 95.38%</dd></div>
         <div><dt>常规节律房性早搏 · <span>查全率 / 查准率</span></dt>
@@ -910,7 +901,7 @@ footer p {font-size:15px}
     <div class="wrap">
       <div class="heading reveal">
         <h2 id="atlas-title">71 类心电识别表现</h2>
-        <p>基于国际公开 12 导联心电基准（PTB-XL）独立评测，全科 71 类模型综合判别力（<span data-unit-label>ROC-AUC</span>）达 <b data-score>0.9254</b>，临床诊断 44 类模型达 <b data-score>0.9352</b>，覆盖心梗、缺血、传导阻滞、心律失常等核心场景，整体处于国际一线水准。</p>
+        <p>基于国际公开 12 导联心电基准（PTB-XL）独立评测，全科 71 类模型等价判别率达 <b>92.54%</b>，临床诊断 44 类模型达 <b>93.52%</b>，覆盖心梗、缺血、传导阻滞、心律失常等核心场景，整体处于国际一线水准。</p>
       </div>
       <div class="spotlight reveal">
         <div class="spot-head">
@@ -918,38 +909,23 @@ footer p {font-size:15px}
           <p>精选临床高频关注的心电异常表现，点击任意卡片即可在下方总表中快速定位对应条目。</p>
         </div>
         <div class="spot-grid">
-            <button type="button" class="spot" data-lookup="CLBBB"><span class="spot-cat">传导阻滞</span><b data-score>0.9979</b><strong>完全性左束支阻滞</strong><small data-unit-label>ROC-AUC</small></button>
-            <button type="button" class="spot" data-lookup="CRBBB"><span class="spot-cat">传导阻滞</span><b data-score>0.9974</b><strong>完全性右束支阻滞</strong><small data-unit-label>ROC-AUC</small></button>
-            <button type="button" class="spot" data-lookup="PVC"><span class="spot-cat">波形形态</span><b data-score>0.9909</b><strong>室性早搏</strong><small data-unit-label>ROC-AUC</small></button>
-            <button type="button" class="spot" data-lookup="AFIB"><span class="spot-cat">心律失常</span><b data-score>0.9860</b><strong>心房颤动</strong><small data-unit-label>ROC-AUC</small></button>
-            <button type="button" class="spot" data-lookup="PACE"><span class="spot-cat">起搏识别</span><b data-score>0.9795</b><strong>人工起搏图形</strong><small data-unit-label>ROC-AUC</small></button>
-            <button type="button" class="spot" data-lookup="ASMI"><span class="spot-cat">心肌梗死</span><b data-score>0.9759</b><strong>前间壁心肌梗死</strong><small data-unit-label>ROC-AUC</small></button>
-            <button type="button" class="spot" data-lookup="ISC_"><span class="spot-cat">缺血 ST-T</span><b data-score>0.9633</b><strong>心肌缺血性改变</strong><small data-unit-label>ROC-AUC</small></button>
-            <button type="button" class="spot" data-lookup="LVH"><span class="spot-cat">心腔肥厚</span><b data-score>0.9495</b><strong>左心室肥厚</strong><small data-unit-label>ROC-AUC</small></button>
+            <button type="button" class="spot" data-lookup="CLBBB"><span class="spot-cat">传导阻滞</span><b>99.79%</b><strong>完全性左束支阻滞</strong><small>等价判别率</small></button>
+            <button type="button" class="spot" data-lookup="CRBBB"><span class="spot-cat">传导阻滞</span><b>99.74%</b><strong>完全性右束支阻滞</strong><small>等价判别率</small></button>
+            <button type="button" class="spot" data-lookup="PVC"><span class="spot-cat">波形形态</span><b>99.09%</b><strong>室性早搏</strong><small>等价判别率</small></button>
+            <button type="button" class="spot" data-lookup="AFIB"><span class="spot-cat">心律失常</span><b>98.60%</b><strong>心房颤动</strong><small>等价判别率</small></button>
+            <button type="button" class="spot" data-lookup="PACE"><span class="spot-cat">起搏识别</span><b>97.95%</b><strong>人工起搏图形</strong><small>等价判别率</small></button>
+            <button type="button" class="spot" data-lookup="ASMI"><span class="spot-cat">心肌梗死</span><b>97.59%</b><strong>前间壁心肌梗死</strong><small>等价判别率</small></button>
+            <button type="button" class="spot" data-lookup="ISC_"><span class="spot-cat">缺血 ST-T</span><b>96.33%</b><strong>心肌缺血性改变</strong><small>等价判别率</small></button>
+            <button type="button" class="spot" data-lookup="LVH"><span class="spot-cat">心腔肥厚</span><b>94.95%</b><strong>左心室肥厚</strong><small>等价判别率</small></button>
           </div>
       </div>
 
-      <aside class="auc-guide" aria-labelledby="auc-title">
-        <div>
-          <h3 id="auc-title">为何采用 0–1 小数<span>（ROC-AUC）</span>而非普通准确率百分比？</h3>
-          <p>不同心电疾病的常见程度差异很大，普通“准确率百分比”容易受正常样本占比影响而失真；因此国际心电评测统一采用 <b>ROC-AUC</b>（范围 <b>0–1</b>，<b>0.50</b> 为随机水平，<b>1.00</b> 为完全精准区分）。</p>
-          <p>直观理解：随机抽取一份阳性与一份阴性心电图，算法能正确区分出阳性的概率即为该分值；下方也支持一键切换为等价百分比查看。</p>
-        </div>
-        <div class="equivalent">
-          <span>以心房颤动为例</span>
-          <strong>0.9860 <i>＝</i> 98.60%</strong>
-          <span>即 98.60% 概率正确区分阳性</span>
-        </div>
-      </aside>
+      <p class="auc-brief">指标说明：以下百分比均为国际心电基准 <b>ROC-AUC 等价判别率</b>，即随机对比一份阳性与一份阴性心电图时，算法正确区分出阳性的概率。</p>
       <div id="index">
         <div class="atlas-tools">
           <div class="segment" role="group" aria-label="图谱视图">
             <button data-view="list" aria-pressed="true">全部 71 类总表</button>
             <button data-view="tree" aria-pressed="false">44 项诊断分级目录树</button>
-          </div>
-          <div class="segment" role="group" aria-label="ROC-AUC 显示单位">
-            <button data-unit="decimal" aria-pressed="true">0–1 小数 (ROC-AUC)</button>
-            <button data-unit="percent" aria-pressed="false">等价判别率 (%)</button>
           </div>
         </div>
         <div class="domain-list" role="group" aria-label="按临床大类筛选">
@@ -973,7 +949,7 @@ footer p {font-size:15px}
           </div>
         </div>
         <div class="result-line">
-          <span id="matches" role="status">全部疾病 · 71 项 · 55 项 ≥ 0.90 · 34 项 ≥ 0.95</span>
+          <span id="matches" role="status">全部疾病 · 71 项 · 55 项 ≥ 90% · 34 项 ≥ 95%</span>
           <button class="link" id="clear" hidden>清除筛选</button>
         </div>
         <div id="flat">
@@ -983,8 +959,8 @@ footer p {font-size:15px}
                 <th scope="col">所属临床分类</th>
                 <th scope="col">疾病 / 心电特征（中文）</th>
                 <th scope="col">国际标准码<small>SCP-ECG</small></th>
-                <th scope="col" id="auc-heading">全科 71 类模型 <small data-unit-label>ROC-AUC</small></th>
-                <th scope="col">临床诊断 44 类模型 <small data-unit-label>ROC-AUC</small></th>
+                <th scope="col" id="auc-heading">全科 71 类模型 <small>等价判别率</small></th>
+                <th scope="col">临床诊断 44 类模型 <small>等价判别率</small></th>
               </tr>
             </thead>
             <tbody>
@@ -993,389 +969,389 @@ footer p {font-size:15px}
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">前间壁导联心内膜下损伤</th>
                 <td><code>INJAS</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.31%"></i></span><b class="auc-val" data-score>0.9931</b></div></td>
-                <td class="auc44"><b data-score>0.9920</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.31%"></i></span><b class="auc-val">99.31%</b></div></td>
+                <td class="auc44"><b>99.20%</b></td>
               </tr>
               <tr data-code="INJAL" data-group="MI" data-auc="0.9880" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">前侧壁导联心内膜下损伤</th>
                 <td><code>INJAL</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.80%"></i></span><b class="auc-val" data-score>0.9880</b></div></td>
-                <td class="auc44"><b data-score>0.9844</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.80%"></i></span><b class="auc-val">98.80%</b></div></td>
+                <td class="auc44"><b>98.44%</b></td>
               </tr>
               <tr data-code="ASMI" data-group="MI" data-auc="0.9759" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">前间壁心肌梗死</th>
                 <td><code>ASMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.59%"></i></span><b class="auc-val" data-score>0.9759</b></div></td>
-                <td class="auc44"><b data-score>0.9800</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.59%"></i></span><b class="auc-val">97.59%</b></div></td>
+                <td class="auc44"><b>98.00%</b></td>
               </tr>
               <tr data-code="ILMI" data-group="MI" data-auc="0.9592" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">下侧壁心肌梗死</th>
                 <td><code>ILMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.92%"></i></span><b class="auc-val" data-score>0.9592</b></div></td>
-                <td class="auc44"><b data-score>0.9596</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.92%"></i></span><b class="auc-val">95.92%</b></div></td>
+                <td class="auc44"><b>95.96%</b></td>
               </tr>
               <tr data-code="ALMI" data-group="MI" data-auc="0.9584" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">前侧壁心肌梗死</th>
                 <td><code>ALMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.84%"></i></span><b class="auc-val" data-score>0.9584</b></div></td>
-                <td class="auc44"><b data-score>0.9749</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.84%"></i></span><b class="auc-val">95.84%</b></div></td>
+                <td class="auc44"><b>97.49%</b></td>
               </tr>
               <tr data-code="IMI" data-group="MI" data-auc="0.9407" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">下壁心肌梗死</th>
                 <td><code>IMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.07%"></i></span><b class="auc-val" data-score>0.9407</b></div></td>
-                <td class="auc44"><b data-score>0.9405</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.07%"></i></span><b class="auc-val">94.07%</b></div></td>
+                <td class="auc44"><b>94.05%</b></td>
               </tr>
               <tr data-code="AMI" data-group="MI" data-auc="0.9152" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">前壁心肌梗死</th>
                 <td><code>AMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:91.52%"></i></span><b class="auc-val" data-score>0.9152</b></div></td>
-                <td class="auc44"><b data-score>0.9326</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:91.52%"></i></span><b class="auc-val">91.52%</b></div></td>
+                <td class="auc44"><b>93.26%</b></td>
               </tr>
               <tr data-code="LMI" data-group="MI" data-auc="0.8805" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">侧壁心肌梗死</th>
                 <td><code>LMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:88.05%"></i></span><b class="auc-val" data-score>0.8805</b></div></td>
-                <td class="auc44"><b data-score>0.9054</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:88.05%"></i></span><b class="auc-val">88.05%</b></div></td>
+                <td class="auc44"><b>90.54%</b></td>
               </tr>
               <tr data-code="INJIN" data-group="MI" data-auc="0.9936" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">下壁导联心内膜下损伤</th>
                 <td><code>INJIN</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.36%"></i></span><b class="auc-val" data-score>0.9936</b></div></td>
-                <td class="auc44"><b data-score>0.9891</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.36%"></i></span><b class="auc-val">99.36%</b></div></td>
+                <td class="auc44"><b>98.91%</b></td>
               </tr>
               <tr data-code="INJIL" data-group="MI" data-auc="0.9907" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">下侧壁导联心内膜下损伤</th>
                 <td><code>INJIL</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.07%"></i></span><b class="auc-val" data-score>0.9907</b></div></td>
-                <td class="auc44"><b data-score>0.9986</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.07%"></i></span><b class="auc-val">99.07%</b></div></td>
+                <td class="auc44"><b>99.86%</b></td>
               </tr>
               <tr data-code="PMI" data-group="MI" data-auc="0.9821" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">后壁心肌梗死</th>
                 <td><code>PMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.21%"></i></span><b class="auc-val" data-score>0.9821</b></div></td>
-                <td class="auc44"><b data-score>0.8711</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.21%"></i></span><b class="auc-val">98.21%</b></div></td>
+                <td class="auc44"><b>87.11%</b></td>
               </tr>
               <tr data-code="IPMI" data-group="MI" data-auc="0.9350" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">下后壁心肌梗死</th>
                 <td><code>IPMI</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.50%"></i></span><b class="auc-val" data-score>0.9350</b></div></td>
-                <td class="auc44"><b data-score>0.9275</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.50%"></i></span><b class="auc-val">93.50%</b></div></td>
+                <td class="auc44"><b>92.75%</b></td>
               </tr>
               <tr data-code="INJLA" data-group="MI" data-auc="0.8696" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">侧壁导联心内膜下损伤</th>
                 <td><code>INJLA</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:86.96%"></i></span><b class="auc-val" data-score>0.8696</b></div></td>
-                <td class="auc44"><b data-score>0.9000</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:86.96%"></i></span><b class="auc-val">86.96%</b></div></td>
+                <td class="auc44"><b>90.00%</b></td>
               </tr>
               <tr data-code="IPLMI" data-group="MI" data-auc="0.8085" tabindex="-1">
                 <td><span class="category">心肌梗死与损伤</span></td>
                 <th scope="row">下后侧壁心肌梗死</th>
                 <td><code>IPLMI</code></td>
-                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:80.85%"></i></span><b class="auc-val" data-score>0.8085</b></div></td>
-                <td class="auc44"><b data-score>0.9274</b></td>
+                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:80.85%"></i></span><b class="auc-val">80.85%</b></div></td>
+                <td class="auc44"><b>92.74%</b></td>
               </tr>
               <tr class="cat-divider" data-category="STTC"><th colspan="5">缺血与 ST-T 改变 <b>13 项</b><span>涵盖缺血性改变、复极异常及药物相关表现</span></th></tr>
               <tr data-code="ISC_" data-group="STTC" data-auc="0.9633" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">非特异性缺血性改变</th>
                 <td><code>ISC_</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:96.33%"></i></span><b class="auc-val" data-score>0.9633</b></div></td>
-                <td class="auc44"><b data-score>0.9637</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:96.33%"></i></span><b class="auc-val">96.33%</b></div></td>
+                <td class="auc44"><b>96.37%</b></td>
               </tr>
               <tr data-code="ISCAS" data-group="STTC" data-auc="0.9564" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">前间壁导联缺血性改变</th>
                 <td><code>ISCAS</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.64%"></i></span><b class="auc-val" data-score>0.9564</b></div></td>
-                <td class="auc44"><b data-score>0.9746</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.64%"></i></span><b class="auc-val">95.64%</b></div></td>
+                <td class="auc44"><b>97.46%</b></td>
               </tr>
               <tr data-code="ISCAL" data-group="STTC" data-auc="0.9481" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">前侧壁导联缺血性改变</th>
                 <td><code>ISCAL</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.81%"></i></span><b class="auc-val" data-score>0.9481</b></div></td>
-                <td class="auc44"><b data-score>0.9465</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.81%"></i></span><b class="auc-val">94.81%</b></div></td>
+                <td class="auc44"><b>94.65%</b></td>
               </tr>
               <tr data-code="ISCLA" data-group="STTC" data-auc="0.9315" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">侧壁导联缺血性改变</th>
                 <td><code>ISCLA</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.15%"></i></span><b class="auc-val" data-score>0.9315</b></div></td>
-                <td class="auc44"><b data-score>0.9261</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.15%"></i></span><b class="auc-val">93.15%</b></div></td>
+                <td class="auc44"><b>92.61%</b></td>
               </tr>
               <tr data-code="ANEUR" data-group="STTC" data-auc="0.9309" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">与室壁瘤相符的 ST-T 改变</th>
                 <td><code>ANEUR</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.09%"></i></span><b class="auc-val" data-score>0.9309</b></div></td>
-                <td class="auc44"><b data-score>0.9287</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.09%"></i></span><b class="auc-val">93.09%</b></div></td>
+                <td class="auc44"><b>92.87%</b></td>
               </tr>
               <tr data-code="NDT" data-group="STTC" data-auc="0.9301" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">无诊断特异性的 T 波异常</th>
                 <td><code>NDT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.01%"></i></span><b class="auc-val" data-score>0.9301</b></div></td>
-                <td class="auc44"><b data-score>0.9317</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.01%"></i></span><b class="auc-val">93.01%</b></div></td>
+                <td class="auc44"><b>93.17%</b></td>
               </tr>
               <tr data-code="DIG" data-group="STTC" data-auc="0.9283" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">洋地黄效应</th>
                 <td><code>DIG</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.83%"></i></span><b class="auc-val" data-score>0.9283</b></div></td>
-                <td class="auc44"><b data-score>0.9392</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.83%"></i></span><b class="auc-val">92.83%</b></div></td>
+                <td class="auc44"><b>93.92%</b></td>
               </tr>
               <tr data-code="ISCIL" data-group="STTC" data-auc="0.9229" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">下侧壁导联缺血性改变</th>
                 <td><code>ISCIL</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.29%"></i></span><b class="auc-val" data-score>0.9229</b></div></td>
-                <td class="auc44"><b data-score>0.9597</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.29%"></i></span><b class="auc-val">92.29%</b></div></td>
+                <td class="auc44"><b>95.97%</b></td>
               </tr>
               <tr data-code="LNGQT" data-group="STTC" data-auc="0.8915" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">QT 间期延长</th>
                 <td><code>LNGQT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:89.15%"></i></span><b class="auc-val" data-score>0.8915</b></div></td>
-                <td class="auc44"><b data-score>0.8978</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:89.15%"></i></span><b class="auc-val">89.15%</b></div></td>
+                <td class="auc44"><b>89.78%</b></td>
               </tr>
               <tr data-code="ISCIN" data-group="STTC" data-auc="0.8910" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">下壁导联缺血性改变</th>
                 <td><code>ISCIN</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:89.10%"></i></span><b class="auc-val" data-score>0.8910</b></div></td>
-                <td class="auc44"><b data-score>0.9411</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:89.10%"></i></span><b class="auc-val">89.10%</b></div></td>
+                <td class="auc44"><b>94.11%</b></td>
               </tr>
               <tr data-code="NST_" data-group="STTC" data-auc="0.8713" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">非特异性 ST 段改变</th>
                 <td><code>NST_</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:87.13%"></i></span><b class="auc-val" data-score>0.8713</b></div></td>
-                <td class="auc44"><b data-score>0.8624</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:87.13%"></i></span><b class="auc-val">87.13%</b></div></td>
+                <td class="auc44"><b>86.24%</b></td>
               </tr>
               <tr data-code="EL" data-group="STTC" data-auc="0.9060" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">电解质紊乱或药物效应</th>
                 <td><code>EL</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:90.60%"></i></span><b class="auc-val" data-score>0.9060</b></div></td>
-                <td class="auc44"><b data-score>0.8872</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:90.60%"></i></span><b class="auc-val">90.60%</b></div></td>
+                <td class="auc44"><b>88.72%</b></td>
               </tr>
               <tr data-code="ISCAN" data-group="STTC" data-auc="0.8827" tabindex="-1">
                 <td><span class="category">缺血与 ST-T 改变</span></td>
                 <th scope="row">前壁导联缺血性改变</th>
                 <td><code>ISCAN</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:88.27%"></i></span><b class="auc-val" data-score>0.8827</b></div></td>
-                <td class="auc44"><b data-score>0.8627</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:88.27%"></i></span><b class="auc-val">88.27%</b></div></td>
+                <td class="auc44"><b>86.27%</b></td>
               </tr>
               <tr class="cat-divider" data-category="CD"><th colspan="5">传导阻滞与传导异常 <b>11 项</b><span>从房室、束支到室内传导及预激图形</span></th></tr>
               <tr data-code="CLBBB" data-group="CD" data-auc="0.9979" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">完全性左束支阻滞</th>
                 <td><code>CLBBB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.79%"></i></span><b class="auc-val" data-score>0.9979</b></div></td>
-                <td class="auc44"><b data-score>0.9981</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.79%"></i></span><b class="auc-val">99.79%</b></div></td>
+                <td class="auc44"><b>99.81%</b></td>
               </tr>
               <tr data-code="CRBBB" data-group="CD" data-auc="0.9974" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">完全性右束支阻滞</th>
                 <td><code>CRBBB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.74%"></i></span><b class="auc-val" data-score>0.9974</b></div></td>
-                <td class="auc44"><b data-score>0.9977</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.74%"></i></span><b class="auc-val">99.74%</b></div></td>
+                <td class="auc44"><b>99.77%</b></td>
               </tr>
               <tr data-code="LAFB" data-group="CD" data-auc="0.9865" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">左前分支阻滞</th>
                 <td><code>LAFB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.65%"></i></span><b class="auc-val" data-score>0.9865</b></div></td>
-                <td class="auc44"><b data-score>0.9858</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.65%"></i></span><b class="auc-val">98.65%</b></div></td>
+                <td class="auc44"><b>98.58%</b></td>
               </tr>
               <tr data-code="IRBBB" data-group="CD" data-auc="0.9804" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">不完全性右束支阻滞</th>
                 <td><code>IRBBB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.04%"></i></span><b class="auc-val" data-score>0.9804</b></div></td>
-                <td class="auc44"><b data-score>0.9825</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.04%"></i></span><b class="auc-val">98.04%</b></div></td>
+                <td class="auc44"><b>98.25%</b></td>
               </tr>
               <tr data-code="1AVB" data-group="CD" data-auc="0.9782" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">一度房室阻滞</th>
                 <td><code>1AVB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.82%"></i></span><b class="auc-val" data-score>0.9782</b></div></td>
-                <td class="auc44"><b data-score>0.9648</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.82%"></i></span><b class="auc-val">97.82%</b></div></td>
+                <td class="auc44"><b>96.48%</b></td>
               </tr>
               <tr data-code="LPFB" data-group="CD" data-auc="0.9456" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">左后分支阻滞</th>
                 <td><code>LPFB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.56%"></i></span><b class="auc-val" data-score>0.9456</b></div></td>
-                <td class="auc44"><b data-score>0.9382</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.56%"></i></span><b class="auc-val">94.56%</b></div></td>
+                <td class="auc44"><b>93.82%</b></td>
               </tr>
               <tr data-code="IVCD" data-group="CD" data-auc="0.7376" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">非特异性室内传导异常</th>
                 <td><code>IVCD</code></td>
-                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:73.76%"></i></span><b class="auc-val" data-score>0.7376</b></div></td>
-                <td class="auc44 low"><b data-score>0.7850</b></td>
+                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:73.76%"></i></span><b class="auc-val">73.76%</b></div></td>
+                <td class="auc44 low"><b>78.50%</b></td>
               </tr>
               <tr data-code="3AVB" data-group="CD" data-auc="0.9927" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">三度房室阻滞</th>
                 <td><code>3AVB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.27%"></i></span><b class="auc-val" data-score>0.9927</b></div></td>
-                <td class="auc44"><b data-score>0.9544</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.27%"></i></span><b class="auc-val">99.27%</b></div></td>
+                <td class="auc44"><b>95.44%</b></td>
               </tr>
               <tr data-code="2AVB" data-group="CD" data-auc="0.9705" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">二度房室阻滞</th>
                 <td><code>2AVB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.05%"></i></span><b class="auc-val" data-score>0.9705</b></div></td>
-                <td class="auc44 low"><b data-score>0.8353</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.05%"></i></span><b class="auc-val">97.05%</b></div></td>
+                <td class="auc44 low"><b>83.53%</b></td>
               </tr>
               <tr data-code="ILBBB" data-group="CD" data-auc="0.9333" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">不完全性左束支阻滞</th>
                 <td><code>ILBBB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.33%"></i></span><b class="auc-val" data-score>0.9333</b></div></td>
-                <td class="auc44"><b data-score>0.9112</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.33%"></i></span><b class="auc-val">93.33%</b></div></td>
+                <td class="auc44"><b>91.12%</b></td>
               </tr>
               <tr data-code="WPW" data-group="CD" data-auc="0.8565" tabindex="-1">
                 <td><span class="category">传导阻滞与传导异常</span></td>
                 <th scope="row">预激综合征</th>
                 <td><code>WPW</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:85.65%"></i></span><b class="auc-val" data-score>0.8565</b></div></td>
-                <td class="auc44"><b data-score>0.8631</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:85.65%"></i></span><b class="auc-val">85.65%</b></div></td>
+                <td class="auc44"><b>86.31%</b></td>
               </tr>
               <tr class="cat-divider" data-category="HYP"><th colspan="5">心房增大与心室肥厚 <b>5 项</b><span>对应心房负荷、心室与室间隔肥厚的心电表现</span></th></tr>
               <tr data-code="RVH" data-group="HYP" data-auc="0.9515" tabindex="-1">
                 <td><span class="category">心房增大与心室肥厚</span></td>
                 <th scope="row">右心室肥厚</th>
                 <td><code>RVH</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.15%"></i></span><b class="auc-val" data-score>0.9515</b></div></td>
-                <td class="auc44"><b data-score>0.9503</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.15%"></i></span><b class="auc-val">95.15%</b></div></td>
+                <td class="auc44"><b>95.03%</b></td>
               </tr>
               <tr data-code="LVH" data-group="HYP" data-auc="0.9495" tabindex="-1">
                 <td><span class="category">心房增大与心室肥厚</span></td>
                 <th scope="row">左心室肥厚</th>
                 <td><code>LVH</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.95%"></i></span><b class="auc-val" data-score>0.9495</b></div></td>
-                <td class="auc44"><b data-score>0.9511</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.95%"></i></span><b class="auc-val">94.95%</b></div></td>
+                <td class="auc44"><b>95.11%</b></td>
               </tr>
               <tr data-code="RAO/RAE" data-group="HYP" data-auc="0.9298" tabindex="-1">
                 <td><span class="category">心房增大与心室肥厚</span></td>
                 <th scope="row">右房负荷增大或扩大</th>
                 <td><code>RAO/RAE</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.98%"></i></span><b class="auc-val" data-score>0.9298</b></div></td>
-                <td class="auc44"><b data-score>0.9473</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.98%"></i></span><b class="auc-val">92.98%</b></div></td>
+                <td class="auc44"><b>94.73%</b></td>
               </tr>
               <tr data-code="LAO/LAE" data-group="HYP" data-auc="0.8216" tabindex="-1">
                 <td><span class="category">心房增大与心室肥厚</span></td>
                 <th scope="row">左房负荷增大或扩大</th>
                 <td><code>LAO/LAE</code></td>
-                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:82.16%"></i></span><b class="auc-val" data-score>0.8216</b></div></td>
-                <td class="auc44 low"><b data-score>0.8302</b></td>
+                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:82.16%"></i></span><b class="auc-val">82.16%</b></div></td>
+                <td class="auc44 low"><b>83.02%</b></td>
               </tr>
               <tr data-code="SEHYP" data-group="HYP" data-auc="0.9988" tabindex="-1">
                 <td><span class="category">心房增大与心室肥厚</span></td>
                 <th scope="row">室间隔肥厚</th>
                 <td><code>SEHYP</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.88%"></i></span><b class="auc-val" data-score>0.9988</b></div></td>
-                <td class="auc44"><b data-score>0.9994</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.88%"></i></span><b class="auc-val">99.88%</b></div></td>
+                <td class="auc44"><b>99.94%</b></td>
               </tr>
               <tr class="cat-divider" data-category="Rhythm"><th colspan="5">心律失常与起搏 <b>12 项</b><span>区分窦性节律、房性及室上性心律失常与起搏图形</span></th></tr>
               <tr data-code="STACH" data-group="Rhythm" data-auc="0.9937" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">窦性心动过速</th>
                 <td><code>STACH</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.37%"></i></span><b class="auc-val" data-score>0.9937</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.37%"></i></span><b class="auc-val">99.37%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="AFIB" data-group="Rhythm" data-auc="0.9860" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">心房颤动</th>
                 <td><code>AFIB</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.60%"></i></span><b class="auc-val" data-score>0.9860</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.60%"></i></span><b class="auc-val">98.60%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="PACE" data-group="Rhythm" data-auc="0.9795" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">人工起搏器正常工作图形</th>
                 <td><code>PACE</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.95%"></i></span><b class="auc-val" data-score>0.9795</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.95%"></i></span><b class="auc-val">97.95%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="SVARR" data-group="Rhythm" data-auc="0.9662" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">室上性心律失常</th>
                 <td><code>SVARR</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:96.62%"></i></span><b class="auc-val" data-score>0.9662</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:96.62%"></i></span><b class="auc-val">96.62%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="SBRAD" data-group="Rhythm" data-auc="0.9460" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">窦性心动过缓</th>
                 <td><code>SBRAD</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.60%"></i></span><b class="auc-val" data-score>0.9460</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.60%"></i></span><b class="auc-val">94.60%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="SARRH" data-group="Rhythm" data-auc="0.9061" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">窦性心律不齐</th>
                 <td><code>SARRH</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:90.61%"></i></span><b class="auc-val" data-score>0.9061</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:90.61%"></i></span><b class="auc-val">90.61%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="SR" data-group="Rhythm" data-auc="0.8621" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">窦性心律</th>
                 <td><code>SR</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:86.21%"></i></span><b class="auc-val" data-score>0.8621</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:86.21%"></i></span><b class="auc-val">86.21%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="PSVT" data-group="Rhythm" data-auc="0.9982" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">阵发性室上性心动过速</th>
                 <td><code>PSVT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.82%"></i></span><b class="auc-val" data-score>0.9982</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.82%"></i></span><b class="auc-val">99.82%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="SVTAC" data-group="Rhythm" data-auc="0.9830" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">室上性心动过速</th>
                 <td><code>SVTAC</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.30%"></i></span><b class="auc-val" data-score>0.9830</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.30%"></i></span><b class="auc-val">98.30%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="TRIGU" data-group="Rhythm" data-auc="0.9707" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">三联律（起源未定）</th>
                 <td><code>TRIGU</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.07%"></i></span><b class="auc-val" data-score>0.9707</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:97.07%"></i></span><b class="auc-val">97.07%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="BIGU" data-group="Rhythm" data-auc="0.9654" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">二联律（起源未定）</th>
                 <td><code>BIGU</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:96.54%"></i></span><b class="auc-val" data-score>0.9654</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:96.54%"></i></span><b class="auc-val">96.54%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="AFLT" data-group="Rhythm" data-auc="0.9593" tabindex="-1">
                 <td><span class="category">心律失常与起搏</span></td>
                 <th scope="row">心房扑动</th>
                 <td><code>AFLT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.93%"></i></span><b class="auc-val" data-score>0.9593</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.93%"></i></span><b class="auc-val">95.93%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr class="cat-divider" data-category="Form"><th colspan="5">波形形态 <b>15 项</b><span>收录早搏、波群电压、间期和 ST-T 形态特征</span></th></tr>
@@ -1383,105 +1359,105 @@ footer p {font-size:15px}
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">室性早搏</th>
                 <td><code>PVC</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.09%"></i></span><b class="auc-val" data-score>0.9909</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:99.09%"></i></span><b class="auc-val">99.09%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="LPR" data-group="Form" data-auc="0.9819" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">PR 间期延长</th>
                 <td><code>LPR</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.19%"></i></span><b class="auc-val" data-score>0.9819</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.19%"></i></span><b class="auc-val">98.19%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="PAC" data-group="Form" data-auc="0.9560" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">房性早搏</th>
                 <td><code>PAC</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.60%"></i></span><b class="auc-val" data-score>0.9560</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.60%"></i></span><b class="auc-val">95.60%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="INVT" data-group="Form" data-auc="0.9497" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">T 波倒置</th>
                 <td><code>INVT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.97%"></i></span><b class="auc-val" data-score>0.9497</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:94.97%"></i></span><b class="auc-val">94.97%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="NT_" data-group="Form" data-auc="0.9380" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">非特异性 T 波改变</th>
                 <td><code>NT_</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.80%"></i></span><b class="auc-val" data-score>0.9380</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:93.80%"></i></span><b class="auc-val">93.80%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="LOWT" data-group="Form" data-auc="0.9288" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">T 波低平</th>
                 <td><code>LOWT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.88%"></i></span><b class="auc-val" data-score>0.9288</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:92.88%"></i></span><b class="auc-val">92.88%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="VCLVH" data-group="Form" data-auc="0.9185" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">符合左心室肥厚电压标准</th>
                 <td><code>VCLVH</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:91.85%"></i></span><b class="auc-val" data-score>0.9185</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:91.85%"></i></span><b class="auc-val">91.85%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="LVOLT" data-group="Form" data-auc="0.9097" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">QRS 低电压</th>
                 <td><code>LVOLT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:90.97%"></i></span><b class="auc-val" data-score>0.9097</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:90.97%"></i></span><b class="auc-val">90.97%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="STD_" data-group="Form" data-auc="0.8875" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">非特异性 ST 段压低</th>
                 <td><code>STD_</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:88.75%"></i></span><b class="auc-val" data-score>0.8875</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:88.75%"></i></span><b class="auc-val">88.75%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="ABQRS" data-group="Form" data-auc="0.8550" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">QRS 波群异常</th>
                 <td><code>ABQRS</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:85.50%"></i></span><b class="auc-val" data-score>0.8550</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:85.50%"></i></span><b class="auc-val">85.50%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="QWAVE" data-group="Form" data-auc="0.8496" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">出现 Q 波</th>
                 <td><code>QWAVE</code></td>
-                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:84.96%"></i></span><b class="auc-val" data-score>0.8496</b></div></td>
+                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:84.96%"></i></span><b class="auc-val">84.96%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="PRC(S)" data-group="Form" data-auc="0.9800" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">早搏（类型未定）</th>
                 <td><code>PRC(S)</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.00%"></i></span><b class="auc-val" data-score>0.9800</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:98.00%"></i></span><b class="auc-val">98.00%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="HVOLT" data-group="Form" data-auc="0.9555" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">QRS 高电压</th>
                 <td><code>HVOLT</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.55%"></i></span><b class="auc-val" data-score>0.9555</b></div></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.55%"></i></span><b class="auc-val">95.55%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="STE_" data-group="Form" data-auc="0.4886" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">非特异性 ST 段抬高</th>
                 <td><code>STE_</code></td>
-                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:48.86%"></i></span><b class="auc-val" data-score>0.4886</b></div></td>
+                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:48.86%"></i></span><b class="auc-val">48.86%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr data-code="TAB_" data-group="Form" data-auc="0.4767" tabindex="-1">
                 <td><span class="category">波形形态</span></td>
                 <th scope="row">T 波异常</th>
                 <td><code>TAB_</code></td>
-                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:47.67%"></i></span><b class="auc-val" data-score>0.4767</b></div></td>
+                <td><div class="auc-cell low"><span class="auc-bar" aria-hidden="true"><i style="width:47.67%"></i></span><b class="auc-val">47.67%</b></div></td>
                 <td class="auc44 na">—</td>
               </tr>
               <tr class="cat-divider" data-category="NORM"><th colspan="5">正常参照 <b>1 项</b><span>作为异常心电表现的对照</span></th></tr>
@@ -1489,113 +1465,113 @@ footer p {font-size:15px}
                 <td><span class="category">正常参照</span></td>
                 <th scope="row">正常心电图</th>
                 <td><code>NORM</code></td>
-                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.12%"></i></span><b class="auc-val" data-score>0.9512</b></div></td>
-                <td class="auc44"><b data-score>0.9511</b></td>
+                <td><div class="auc-cell"><span class="auc-bar" aria-hidden="true"><i style="width:95.12%"></i></span><b class="auc-val">95.12%</b></div></td>
+                <td class="auc44"><b>95.11%</b></td>
               </tr>
             </tbody>
           </table>
         </div>
         <div id="hierarchy" hidden>
-          <p>44 项核心临床诊断按 5 大疾病超类、23 个临床子类展示。数值为临床诊断模型的 <span data-unit-label>ROC-AUC</span>，点选病名可定位到总表。</p>
+          <p>44 项核心临床诊断按 5 大疾病超类、23 个临床子类展示。数值为临床诊断模型的等价判别率（ROC-AUC），点选病名可定位到总表。</p>
             <div class="branches">
               <section data-super="NORM"><h3>正常参照</h3><dl>
                 <div data-sub="NORM"><dt>正常心电图</dt><dd>
-                    <button data-lookup="NORM" title="全科 71 类 ROC-AUC 0.9512 · 临床诊断 44 类 ROC-AUC 0.9511">正常心电图 <em data-score>0.9511</em></button>
+                    <button data-lookup="NORM" title="全科 71 类等价判别率 95.12% · 临床诊断 44 类等价判别率 95.11%">正常心电图 <em>95.11%</em></button>
                   </dd></div>
               </dl></section>
               <section data-super="MI"><h3>心肌梗死与损伤</h3><dl>
                 <div data-sub="AMI"><dt>前壁心肌梗死</dt><dd>
-                    <button data-lookup="INJAS" title="全科 71 类 ROC-AUC 0.9931 · 临床诊断 44 类 ROC-AUC 0.9920">前间壁导联心内膜下损伤 <em data-score>0.9920</em></button>
-                    <button data-lookup="INJAL" title="全科 71 类 ROC-AUC 0.9880 · 临床诊断 44 类 ROC-AUC 0.9844">前侧壁导联心内膜下损伤 <em data-score>0.9844</em></button>
-                    <button data-lookup="ASMI" title="全科 71 类 ROC-AUC 0.9759 · 临床诊断 44 类 ROC-AUC 0.9800">前间壁心肌梗死 <em data-score>0.9800</em></button>
-                    <button data-lookup="ALMI" title="全科 71 类 ROC-AUC 0.9584 · 临床诊断 44 类 ROC-AUC 0.9749">前侧壁心肌梗死 <em data-score>0.9749</em></button>
-                    <button data-lookup="AMI" title="全科 71 类 ROC-AUC 0.9152 · 临床诊断 44 类 ROC-AUC 0.9326">前壁心肌梗死 <em data-score>0.9326</em></button>
-                    <button data-lookup="INJLA" title="全科 71 类 ROC-AUC 0.8696 · 临床诊断 44 类 ROC-AUC 0.9000">侧壁导联心内膜下损伤 <em data-score>0.9000</em></button>
+                    <button data-lookup="INJAS" title="全科 71 类等价判别率 99.31% · 临床诊断 44 类等价判别率 99.20%">前间壁导联心内膜下损伤 <em>99.20%</em></button>
+                    <button data-lookup="INJAL" title="全科 71 类等价判别率 98.80% · 临床诊断 44 类等价判别率 98.44%">前侧壁导联心内膜下损伤 <em>98.44%</em></button>
+                    <button data-lookup="ASMI" title="全科 71 类等价判别率 97.59% · 临床诊断 44 类等价判别率 98.00%">前间壁心肌梗死 <em>98.00%</em></button>
+                    <button data-lookup="ALMI" title="全科 71 类等价判别率 95.84% · 临床诊断 44 类等价判别率 97.49%">前侧壁心肌梗死 <em>97.49%</em></button>
+                    <button data-lookup="AMI" title="全科 71 类等价判别率 91.52% · 临床诊断 44 类等价判别率 93.26%">前壁心肌梗死 <em>93.26%</em></button>
+                    <button data-lookup="INJLA" title="全科 71 类等价判别率 86.96% · 临床诊断 44 类等价判别率 90.00%">侧壁导联心内膜下损伤 <em>90.00%</em></button>
                   </dd></div>
                 <div data-sub="IMI"><dt>下壁心肌梗死</dt><dd>
-                    <button data-lookup="INJIL" title="全科 71 类 ROC-AUC 0.9907 · 临床诊断 44 类 ROC-AUC 0.9986">下侧壁导联心内膜下损伤 <em data-score>0.9986</em></button>
-                    <button data-lookup="INJIN" title="全科 71 类 ROC-AUC 0.9936 · 临床诊断 44 类 ROC-AUC 0.9891">下壁导联心内膜下损伤 <em data-score>0.9891</em></button>
-                    <button data-lookup="ILMI" title="全科 71 类 ROC-AUC 0.9592 · 临床诊断 44 类 ROC-AUC 0.9596">下侧壁心肌梗死 <em data-score>0.9596</em></button>
-                    <button data-lookup="IMI" title="全科 71 类 ROC-AUC 0.9407 · 临床诊断 44 类 ROC-AUC 0.9405">下壁心肌梗死 <em data-score>0.9405</em></button>
-                    <button data-lookup="IPMI" title="全科 71 类 ROC-AUC 0.9350 · 临床诊断 44 类 ROC-AUC 0.9275">下后壁心肌梗死 <em data-score>0.9275</em></button>
-                    <button data-lookup="IPLMI" title="全科 71 类 ROC-AUC 0.8085 · 临床诊断 44 类 ROC-AUC 0.9274">下后侧壁心肌梗死 <em data-score>0.9274</em></button>
+                    <button data-lookup="INJIL" title="全科 71 类等价判别率 99.07% · 临床诊断 44 类等价判别率 99.86%">下侧壁导联心内膜下损伤 <em>99.86%</em></button>
+                    <button data-lookup="INJIN" title="全科 71 类等价判别率 99.36% · 临床诊断 44 类等价判别率 98.91%">下壁导联心内膜下损伤 <em>98.91%</em></button>
+                    <button data-lookup="ILMI" title="全科 71 类等价判别率 95.92% · 临床诊断 44 类等价判别率 95.96%">下侧壁心肌梗死 <em>95.96%</em></button>
+                    <button data-lookup="IMI" title="全科 71 类等价判别率 94.07% · 临床诊断 44 类等价判别率 94.05%">下壁心肌梗死 <em>94.05%</em></button>
+                    <button data-lookup="IPMI" title="全科 71 类等价判别率 93.50% · 临床诊断 44 类等价判别率 92.75%">下后壁心肌梗死 <em>92.75%</em></button>
+                    <button data-lookup="IPLMI" title="全科 71 类等价判别率 80.85% · 临床诊断 44 类等价判别率 92.74%">下后侧壁心肌梗死 <em>92.74%</em></button>
                   </dd></div>
                 <div data-sub="LMI"><dt>侧壁心肌梗死</dt><dd>
-                    <button data-lookup="LMI" title="全科 71 类 ROC-AUC 0.8805 · 临床诊断 44 类 ROC-AUC 0.9054">侧壁心肌梗死 <em data-score>0.9054</em></button>
+                    <button data-lookup="LMI" title="全科 71 类等价判别率 88.05% · 临床诊断 44 类等价判别率 90.54%">侧壁心肌梗死 <em>90.54%</em></button>
                   </dd></div>
                 <div data-sub="PMI"><dt>后壁心肌梗死</dt><dd>
-                    <button data-lookup="PMI" title="全科 71 类 ROC-AUC 0.9821 · 临床诊断 44 类 ROC-AUC 0.8711">后壁心肌梗死 <em data-score>0.8711</em></button>
+                    <button data-lookup="PMI" title="全科 71 类等价判别率 98.21% · 临床诊断 44 类等价判别率 87.11%">后壁心肌梗死 <em>87.11%</em></button>
                   </dd></div>
               </dl></section>
               <section data-super="STTC"><h3>缺血与 ST-T 改变</h3><dl>
                 <div data-sub="STTC"><dt>综合 ST-T 改变</dt><dd>
-                    <button data-lookup="DIG" title="全科 71 类 ROC-AUC 0.9283 · 临床诊断 44 类 ROC-AUC 0.9392">洋地黄效应 <em data-score>0.9392</em></button>
-                    <button data-lookup="NDT" title="全科 71 类 ROC-AUC 0.9301 · 临床诊断 44 类 ROC-AUC 0.9317">无诊断特异性的 T 波异常 <em data-score>0.9317</em></button>
-                    <button data-lookup="ANEUR" title="全科 71 类 ROC-AUC 0.9309 · 临床诊断 44 类 ROC-AUC 0.9287">与室壁瘤相符的 ST-T 改变 <em data-score>0.9287</em></button>
-                    <button data-lookup="LNGQT" title="全科 71 类 ROC-AUC 0.8915 · 临床诊断 44 类 ROC-AUC 0.8978">QT 间期延长 <em data-score>0.8978</em></button>
-                    <button data-lookup="EL" title="全科 71 类 ROC-AUC 0.9060 · 临床诊断 44 类 ROC-AUC 0.8872">电解质紊乱或药物效应 <em data-score>0.8872</em></button>
+                    <button data-lookup="DIG" title="全科 71 类等价判别率 92.83% · 临床诊断 44 类等价判别率 93.92%">洋地黄效应 <em>93.92%</em></button>
+                    <button data-lookup="NDT" title="全科 71 类等价判别率 93.01% · 临床诊断 44 类等价判别率 93.17%">无诊断特异性的 T 波异常 <em>93.17%</em></button>
+                    <button data-lookup="ANEUR" title="全科 71 类等价判别率 93.09% · 临床诊断 44 类等价判别率 92.87%">与室壁瘤相符的 ST-T 改变 <em>92.87%</em></button>
+                    <button data-lookup="LNGQT" title="全科 71 类等价判别率 89.15% · 临床诊断 44 类等价判别率 89.78%">QT 间期延长 <em>89.78%</em></button>
+                    <button data-lookup="EL" title="全科 71 类等价判别率 90.60% · 临床诊断 44 类等价判别率 88.72%">电解质紊乱或药物效应 <em>88.72%</em></button>
                   </dd></div>
                 <div data-sub="ISCA"><dt>前壁心肌缺血</dt><dd>
-                    <button data-lookup="ISCAS" title="全科 71 类 ROC-AUC 0.9564 · 临床诊断 44 类 ROC-AUC 0.9746">前间壁导联缺血性改变 <em data-score>0.9746</em></button>
-                    <button data-lookup="ISCAL" title="全科 71 类 ROC-AUC 0.9481 · 临床诊断 44 类 ROC-AUC 0.9465">前侧壁导联缺血性改变 <em data-score>0.9465</em></button>
-                    <button data-lookup="ISCLA" title="全科 71 类 ROC-AUC 0.9315 · 临床诊断 44 类 ROC-AUC 0.9261">侧壁导联缺血性改变 <em data-score>0.9261</em></button>
-                    <button data-lookup="ISCAN" title="全科 71 类 ROC-AUC 0.8827 · 临床诊断 44 类 ROC-AUC 0.8627">前壁导联缺血性改变 <em data-score>0.8627</em></button>
+                    <button data-lookup="ISCAS" title="全科 71 类等价判别率 95.64% · 临床诊断 44 类等价判别率 97.46%">前间壁导联缺血性改变 <em>97.46%</em></button>
+                    <button data-lookup="ISCAL" title="全科 71 类等价判别率 94.81% · 临床诊断 44 类等价判别率 94.65%">前侧壁导联缺血性改变 <em>94.65%</em></button>
+                    <button data-lookup="ISCLA" title="全科 71 类等价判别率 93.15% · 临床诊断 44 类等价判别率 92.61%">侧壁导联缺血性改变 <em>92.61%</em></button>
+                    <button data-lookup="ISCAN" title="全科 71 类等价判别率 88.27% · 临床诊断 44 类等价判别率 86.27%">前壁导联缺血性改变 <em>86.27%</em></button>
                   </dd></div>
                 <div data-sub="ISCI"><dt>下壁心肌缺血</dt><dd>
-                    <button data-lookup="ISCIL" title="全科 71 类 ROC-AUC 0.9229 · 临床诊断 44 类 ROC-AUC 0.9597">下侧壁导联缺血性改变 <em data-score>0.9597</em></button>
-                    <button data-lookup="ISCIN" title="全科 71 类 ROC-AUC 0.8910 · 临床诊断 44 类 ROC-AUC 0.9411">下壁导联缺血性改变 <em data-score>0.9411</em></button>
+                    <button data-lookup="ISCIL" title="全科 71 类等价判别率 92.29% · 临床诊断 44 类等价判别率 95.97%">下侧壁导联缺血性改变 <em>95.97%</em></button>
+                    <button data-lookup="ISCIN" title="全科 71 类等价判别率 89.10% · 临床诊断 44 类等价判别率 94.11%">下壁导联缺血性改变 <em>94.11%</em></button>
                   </dd></div>
                 <div data-sub="ISC_"><dt>非特异性缺血</dt><dd>
-                    <button data-lookup="ISC_" title="全科 71 类 ROC-AUC 0.9633 · 临床诊断 44 类 ROC-AUC 0.9637">非特异性缺血性改变 <em data-score>0.9637</em></button>
+                    <button data-lookup="ISC_" title="全科 71 类等价判别率 96.33% · 临床诊断 44 类等价判别率 96.37%">非特异性缺血性改变 <em>96.37%</em></button>
                   </dd></div>
                 <div data-sub="NST_"><dt>非特异性 ST 改变</dt><dd>
-                    <button data-lookup="NST_" title="全科 71 类 ROC-AUC 0.8713 · 临床诊断 44 类 ROC-AUC 0.8624">非特异性 ST 段改变 <em data-score>0.8624</em></button>
+                    <button data-lookup="NST_" title="全科 71 类等价判别率 87.13% · 临床诊断 44 类等价判别率 86.24%">非特异性 ST 段改变 <em>86.24%</em></button>
                   </dd></div>
               </dl></section>
               <section data-super="CD"><h3>传导阻滞与传导异常</h3><dl>
                 <div data-sub="_AVB"><dt>房室传导阻滞</dt><dd>
-                    <button data-lookup="1AVB" title="全科 71 类 ROC-AUC 0.9782 · 临床诊断 44 类 ROC-AUC 0.9648">一度房室阻滞 <em data-score>0.9648</em></button>
-                    <button data-lookup="3AVB" title="全科 71 类 ROC-AUC 0.9927 · 临床诊断 44 类 ROC-AUC 0.9544">三度房室阻滞 <em data-score>0.9544</em></button>
-                    <button data-lookup="2AVB" title="全科 71 类 ROC-AUC 0.9705 · 临床诊断 44 类 ROC-AUC 0.8353">二度房室阻滞 <em data-score>0.8353</em></button>
+                    <button data-lookup="1AVB" title="全科 71 类等价判别率 97.82% · 临床诊断 44 类等价判别率 96.48%">一度房室阻滞 <em>96.48%</em></button>
+                    <button data-lookup="3AVB" title="全科 71 类等价判别率 99.27% · 临床诊断 44 类等价判别率 95.44%">三度房室阻滞 <em>95.44%</em></button>
+                    <button data-lookup="2AVB" title="全科 71 类等价判别率 97.05% · 临床诊断 44 类等价判别率 83.53%">二度房室阻滞 <em>83.53%</em></button>
                   </dd></div>
                 <div data-sub="CLBBB"><dt>完全左束支阻滞</dt><dd>
-                    <button data-lookup="CLBBB" title="全科 71 类 ROC-AUC 0.9979 · 临床诊断 44 类 ROC-AUC 0.9981">完全性左束支阻滞 <em data-score>0.9981</em></button>
+                    <button data-lookup="CLBBB" title="全科 71 类等价判别率 99.79% · 临床诊断 44 类等价判别率 99.81%">完全性左束支阻滞 <em>99.81%</em></button>
                   </dd></div>
                 <div data-sub="CRBBB"><dt>完全右束支阻滞</dt><dd>
-                    <button data-lookup="CRBBB" title="全科 71 类 ROC-AUC 0.9974 · 临床诊断 44 类 ROC-AUC 0.9977">完全性右束支阻滞 <em data-score>0.9977</em></button>
+                    <button data-lookup="CRBBB" title="全科 71 类等价判别率 99.74% · 临床诊断 44 类等价判别率 99.77%">完全性右束支阻滞 <em>99.77%</em></button>
                   </dd></div>
                 <div data-sub="ILBBB"><dt>不完全左束支阻滞</dt><dd>
-                    <button data-lookup="ILBBB" title="全科 71 类 ROC-AUC 0.9333 · 临床诊断 44 类 ROC-AUC 0.9112">不完全性左束支阻滞 <em data-score>0.9112</em></button>
+                    <button data-lookup="ILBBB" title="全科 71 类等价判别率 93.33% · 临床诊断 44 类等价判别率 91.12%">不完全性左束支阻滞 <em>91.12%</em></button>
                   </dd></div>
                 <div data-sub="IRBBB"><dt>不完全右束支阻滞</dt><dd>
-                    <button data-lookup="IRBBB" title="全科 71 类 ROC-AUC 0.9804 · 临床诊断 44 类 ROC-AUC 0.9825">不完全性右束支阻滞 <em data-score>0.9825</em></button>
+                    <button data-lookup="IRBBB" title="全科 71 类等价判别率 98.04% · 临床诊断 44 类等价判别率 98.25%">不完全性右束支阻滞 <em>98.25%</em></button>
                   </dd></div>
                 <div data-sub="IVCD"><dt>室内传导异常</dt><dd>
-                    <button data-lookup="IVCD" title="全科 71 类 ROC-AUC 0.7376 · 临床诊断 44 类 ROC-AUC 0.7850">非特异性室内传导异常 <em data-score>0.7850</em></button>
+                    <button data-lookup="IVCD" title="全科 71 类等价判别率 73.76% · 临床诊断 44 类等价判别率 78.50%">非特异性室内传导异常 <em>78.50%</em></button>
                   </dd></div>
                 <div data-sub="LAFB/LPFB"><dt>左前 / 左后分支阻滞</dt><dd>
-                    <button data-lookup="LAFB" title="全科 71 类 ROC-AUC 0.9865 · 临床诊断 44 类 ROC-AUC 0.9858">左前分支阻滞 <em data-score>0.9858</em></button>
-                    <button data-lookup="LPFB" title="全科 71 类 ROC-AUC 0.9456 · 临床诊断 44 类 ROC-AUC 0.9382">左后分支阻滞 <em data-score>0.9382</em></button>
+                    <button data-lookup="LAFB" title="全科 71 类等价判别率 98.65% · 临床诊断 44 类等价判别率 98.58%">左前分支阻滞 <em>98.58%</em></button>
+                    <button data-lookup="LPFB" title="全科 71 类等价判别率 94.56% · 临床诊断 44 类等价判别率 93.82%">左后分支阻滞 <em>93.82%</em></button>
                   </dd></div>
                 <div data-sub="WPW"><dt>预激综合征</dt><dd>
-                    <button data-lookup="WPW" title="全科 71 类 ROC-AUC 0.8565 · 临床诊断 44 类 ROC-AUC 0.8631">预激综合征 <em data-score>0.8631</em></button>
+                    <button data-lookup="WPW" title="全科 71 类等价判别率 85.65% · 临床诊断 44 类等价判别率 86.31%">预激综合征 <em>86.31%</em></button>
                   </dd></div>
               </dl></section>
               <section data-super="HYP"><h3>心房增大与心室肥厚</h3><dl>
                 <div data-sub="LAO/LAE"><dt>左心房增大</dt><dd>
-                    <button data-lookup="LAO/LAE" title="全科 71 类 ROC-AUC 0.8216 · 临床诊断 44 类 ROC-AUC 0.8302">左房负荷增大或扩大 <em data-score>0.8302</em></button>
+                    <button data-lookup="LAO/LAE" title="全科 71 类等价判别率 82.16% · 临床诊断 44 类等价判别率 83.02%">左房负荷增大或扩大 <em>83.02%</em></button>
                   </dd></div>
                 <div data-sub="LVH"><dt>左心室肥厚</dt><dd>
-                    <button data-lookup="LVH" title="全科 71 类 ROC-AUC 0.9495 · 临床诊断 44 类 ROC-AUC 0.9511">左心室肥厚 <em data-score>0.9511</em></button>
+                    <button data-lookup="LVH" title="全科 71 类等价判别率 94.95% · 临床诊断 44 类等价判别率 95.11%">左心室肥厚 <em>95.11%</em></button>
                   </dd></div>
                 <div data-sub="RAO/RAE"><dt>右心房增大</dt><dd>
-                    <button data-lookup="RAO/RAE" title="全科 71 类 ROC-AUC 0.9298 · 临床诊断 44 类 ROC-AUC 0.9473">右房负荷增大或扩大 <em data-score>0.9473</em></button>
+                    <button data-lookup="RAO/RAE" title="全科 71 类等价判别率 92.98% · 临床诊断 44 类等价判别率 94.73%">右房负荷增大或扩大 <em>94.73%</em></button>
                   </dd></div>
                 <div data-sub="RVH"><dt>右心室肥厚</dt><dd>
-                    <button data-lookup="RVH" title="全科 71 类 ROC-AUC 0.9515 · 临床诊断 44 类 ROC-AUC 0.9503">右心室肥厚 <em data-score>0.9503</em></button>
+                    <button data-lookup="RVH" title="全科 71 类等价判别率 95.15% · 临床诊断 44 类等价判别率 95.03%">右心室肥厚 <em>95.03%</em></button>
                   </dd></div>
                 <div data-sub="SEHYP"><dt>室间隔肥厚</dt><dd>
-                    <button data-lookup="SEHYP" title="全科 71 类 ROC-AUC 0.9988 · 临床诊断 44 类 ROC-AUC 0.9994">室间隔肥厚 <em data-score>0.9994</em></button>
+                    <button data-lookup="SEHYP" title="全科 71 类等价判别率 99.88% · 临床诊断 44 类等价判别率 99.94%">室间隔肥厚 <em>99.94%</em></button>
                   </dd></div>
               </dl></section>
             </div>
@@ -1981,7 +1957,7 @@ footer p {font-size:15px}
 
   function atlas() {
     const input = $('#query'), flat = $('#flat'), hierarchy = $('#hierarchy');
-    const domains = all('[data-domain]'), modes = all('[data-view]'), units = all('[data-unit]');
+    const domains = all('[data-domain]'), modes = all('[data-view]');
     const body = $('.taxonomy-table tbody');
     const grouped = Array.from(body.rows);
     const dividers = all('.cat-divider', body);
@@ -1999,27 +1975,8 @@ footer p {font-size:15px}
       const terms = [code, name, name.replace('心肌梗死','心梗'), labels.get(group), aliases[code], aliases[group]];
       return [row, terms.filter(Boolean).map(normalize)];
     }));
-    // Keep the original decimal strings, including trailing zeros, across repeated switches.
-    const scores = all('[data-score]').map(el => [el, el.textContent]);
-    let domain = 'all', mode = 'list', sorted = false, percent = false;
+    let domain = 'all', mode = 'list', sorted = false;
     let marked, unmarkTimer;
-    function format(value) {
-      if (!percent) return value;
-      return (Number(value) * 100).toFixed(value.length === 4 ? 0 : 2) + '%';
-    }
-    function setUnit(unit) {
-      percent = unit === 'percent';
-      const label = percent ? 'ROC-AUC 等价判别率 (%)' : 'ROC-AUC';
-      units.forEach(b => press(b, b.dataset.unit === unit));
-      scores.forEach(([el, value]) => { el.textContent = format(value); });
-      all('[data-unit-label]').forEach(el => { el.textContent = label; });
-      nodes.forEach((button, code) => {
-        const row = byCode.get(code);
-        button.title = '全科 71 类 ' + label + ' ' + $('.auc-val',row).textContent +
-          ' · 临床诊断 44 类 ' + label + ' ' + $('.auc44',row).textContent;
-      });
-      render();
-    }
     function render() {
       const term = normalize(input.value);
       const tree = mode === 'tree';
@@ -2058,7 +2015,7 @@ footer p {font-size:15px}
       $('.empty p').textContent = tree && (domain === 'Form' || domain === 'Rhythm')
         ? '该分类仅由全科 71 类模型输出，可切换至总表查看。' : '当前筛选范围内没有匹配项。';
       const label = tree && domain === 'all' ? '临床诊断' : labels.get(domain);
-      const summary = total && !tree ? ' · ' + high + ' 项 ≥ ' + format('0.90') + ' · ' + top + ' 项 ≥ ' + format('0.95') : '';
+      const summary = total && !tree ? ' · ' + high + ' 项 ≥ 90% · ' + top + ' 项 ≥ 95%' : '';
       $('#matches').textContent = label + ' · ' + total + ' 项' + summary;
       currentChapter();
     }
@@ -2080,7 +2037,6 @@ footer p {font-size:15px}
       render();
     }));
     modes.forEach(b => b.addEventListener('click', () => { mode = b.dataset.view; render(); }));
-    units.forEach(b => b.addEventListener('click', () => setUnit(b.dataset.unit)));
     $('#sort').addEventListener('click', () => { order(true); render(); });
     $('#grouped').addEventListener('click', () => { order(false); render(); });
     input.addEventListener('input', render);
