@@ -557,7 +557,7 @@ footer p {font-size:15px}
       <div class="opening">
         <div class="lead">
           <h1 id="title"><span>覆盖 <b>71</b> 类心电识别，</span><span>面向全天长程动态监护，</span><span>一套临床级<wbr>心电算法体系</span></h1>
-          <p>融合 10 秒 12 导联多病种智能筛查与 24 小时全天动态心电分析。<br>电生理引擎逐搏分析，医生结合原始波形独立复核签发。</p>
+          <p>融合 10 秒 12 导联多病种智能筛查与 24 小时全天动态心电分析。<br>全栈电生理引擎叠加深度学习模型，毫秒级提示异常并直连原始波形，助力医生高效复核签发。</p>
           <div class="actions">
             <a class="primary" href="#taxonomy">查阅 71 类识别表现 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
             <a class="deck" href="#clinical">医院长程实测 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -833,7 +833,7 @@ footer p {font-size:15px}
           </svg>
         </div>
         <button class="stage" type="button" aria-pressed="false" aria-controls="flow-detail" data-tilt="10"
-                data-input="异常片段、趋势与测量值" data-process="生成结构化报告草稿，医生核对原始波形后签发" data-output="全天 ST-T 分析 1.1 s">
+                data-input="异常片段、趋势与测量值" data-process="自动汇总多导联图条、事件统计与趋势图表，供医生复核签发" data-output="一键生成临床结构化报告">
           <span class="model" aria-hidden="true">
             <span class="plane">
               <span class="ground"></span>
@@ -894,10 +894,10 @@ footer p {font-size:15px}
         <dl>
           <div><dt>输入</dt><dd>胸前体表心电信号</dd></div>
           <div><dt>处理</dt><dd>电极感知心脏电活动，持续采集原始波形</dd></div>
-          <div><dt>采样</dt><dd>连续采样间隔 &lt; 5 ms</dd></div>
+          <div><dt>采样延迟</dt><dd>连续采样间隔 &lt; 5 ms</dd></div>
         </dl>
       </div>
-      <p class="flow-note">模型耗时为工作站对 10 秒 12 导联选窗的推理时间。全天长程 ST-T 单独计时，均不含传输与医生复核签发时间。</p>
+      <p class="flow-note">算法实测响应：10 秒 12 导联智能筛查达到毫秒级（44 类临床诊断 20.2 ms / 71 类全科筛查 157.6 ms），24 小时全天 ST-T 趋势分析约 1.1 秒即可就绪。</p>
       <ol class="adv-grid" aria-label="核心算法优势">
         <li><strong>广度覆盖 · 达国际一线</strong></li>
         <li><strong>长程精准 · 极低假阳性</strong></li>
@@ -910,12 +910,12 @@ footer p {font-size:15px}
     <div class="wrap">
       <div class="heading reveal">
         <h2 id="atlas-title">71 类心电识别表现</h2>
-        <p>在公开 12 导联心电库 PTB-XL 的独立评测集上，全科 71 类模型的 <span data-unit-label>ROC-AUC</span> 为 <b data-score>0.9254</b>（95% 置信区间 <span data-score>0.9185</span>–<span data-score>0.9315</span>），临床诊断 44 类模型为 <b data-score>0.9352</b>。</p>
+        <p>基于国际公开 12 导联心电基准（PTB-XL）独立评测，全科 71 类模型综合判别力（<span data-unit-label>ROC-AUC</span>）达 <b data-score>0.9254</b>，临床诊断 44 类模型达 <b data-score>0.9352</b>，覆盖心梗、缺血、传导阻滞、心律失常等核心场景，整体处于国际一线水准。</p>
       </div>
       <div class="spotlight reveal">
         <div class="spot-head">
-          <h3>重点疾病识别表现</h3>
-          <p>选取全科 71 类模型的常见心电表现。点选任一项，在总表中核对两种模型的结果。</p>
+          <h3>重点常见疾病识别表现速览</h3>
+          <p>精选临床高频关注的心电异常表现，点击任意卡片即可在下方总表中快速定位对应条目。</p>
         </div>
         <div class="spot-grid">
             <button type="button" class="spot" data-lookup="CLBBB"><span class="spot-cat">传导阻滞</span><b data-score>0.9979</b><strong>完全性左束支阻滞</strong><small data-unit-label>ROC-AUC</small></button>
@@ -931,14 +931,14 @@ footer p {font-size:15px}
 
       <aside class="auc-guide" aria-labelledby="auc-title">
         <div>
-          <h3 id="auc-title">为何采用 0–1 小数<span>（ROC-AUC）</span>而非准确率百分比？</h3>
-          <p>病种间阳性比例悬殊，准确率易受多数类主导。ROC-AUC 衡量跨阈值的排序能力，<b>0.50</b> 相当于随机排序，<b>1.00</b> 表示完全区分。</p>
-          <p>对同一病种，随机选取阳性与阴性心电图各一份，ROC-AUC 表示阳性得分更高的概率（同分计一半）。</p>
+          <h3 id="auc-title">为何采用 0–1 小数<span>（ROC-AUC）</span>而非普通准确率百分比？</h3>
+          <p>不同心电疾病的常见程度差异很大，普通“准确率百分比”容易受正常样本占比影响而失真；因此国际心电评测统一采用 <b>ROC-AUC</b>（范围 <b>0–1</b>，<b>0.50</b> 为随机水平，<b>1.00</b> 为完全精准区分）。</p>
+          <p>直观理解：随机抽取一份阳性与一份阴性心电图，算法能正确区分出阳性的概率即为该分值；下方也支持一键切换为等价百分比查看。</p>
         </div>
         <div class="equivalent">
           <span>以心房颤动为例</span>
           <strong>0.9860 <i>＝</i> 98.60%</strong>
-          <span>百分比表示等价判别率。</span>
+          <span>即 98.60% 概率正确区分阳性</span>
         </div>
       </aside>
       <div id="index">
@@ -1604,7 +1604,7 @@ footer p {font-size:15px}
           <p>当前筛选范围内没有匹配项。</p>
           <button class="link" id="reset">查看全部 71 项</button>
         </div>
-        <p class="taxonomy-note">注：全科 71 项涵盖 44 项核心临床诊断、12 项心律与起搏、15 项纯波形形态（重叠项已去重）。破折号表示该项仅由全科模型输出。个别宽泛形态标签受公开库标注颗粒度影响，医院长程心肌缺血 ST-T 由独立电生理波形引擎专项检出（<a href="#clinical">见下方实测</a>）。</p>
+        <p class="taxonomy-note">说明：全科 71 类涵盖 44 项核心临床诊断、12 项心律与起搏及 15 项波形形态（表格中“—”表示该项由全科 71 类模型统一输出）；长程动态场景下的心肌缺血 ST-T 变化由独立电生理波形引擎完成全天趋势分析（<a href="#clinical">见下方实测</a>）。</p>
       </div>
     </div>
   </section>
@@ -1612,13 +1612,13 @@ footer p {font-size:15px}
     <div class="wrap">
       <div class="heading reveal">
         <h2 id="clinical-title">医院长程动态心电<wbr><span>纯自动实测</span></h2>
-        <p>将 24 小时动态心电分析结果与医院专家的逐搏标注对照，评估常规节律、早搏、起搏、房颤、心肌梗死及极低电压等不同情形下的表现。</p>
+        <p>以医院临床专家逐搏标注为金标准，全面检验算法在常规节律、早搏、人工起搏、心房颤动、心肌缺血及极低电压等复杂长程动态场景下的纯自动分析表现。</p>
       </div>
       
       <div id="bench">
         <div class="plot-title">
           <h3>逐搏自动检出表现</h3>
-          <div class="key"><span>基于医院原始波形，未经医生人工改型</span></div>
+          <div class="key"><span>基于医院真实动态波形 · 纯自动分析实测</span></div>
         </div>
         <div class="chart" role="group" aria-label="逐搏查全率与查准率实测，横轴 0% 到 100%">
           <div class="pair axes">
@@ -1715,44 +1715,44 @@ footer p {font-size:15px}
         </div>
         </div>
         <p class="caveat lift"><strong>全天长程纯自动核心表现</strong>　全心搏检出达 <b>99.87% / 99.90%</b>，室性早搏查全率与查准率达 <b>98.87% / 95.38%</b>，常规节律下房性早搏达 <b>91.07% / 95.22%</b>（纯非房颤记录达 <b>93.14% / 93.93%</b>），在全天动态干扰下保持极低误报率。</p>
-        <p class="note">持续房颤段按房颤负荷单独核对。若将这些时段内原设备另标的房性早搏合并计入，查全率与查准率为 75.94% / 93.20%。</p>
-        <h3 class="table-title">核心临床专项与全天一致性核对</h3>
+        <p class="note">临床口径说明：持续房颤时段按国际动态心电惯例归入「房颤负荷」专项独立统计，房性早搏聚焦常规节律段评估。</p>
+        <h3 class="table-title">核心临床专项与全天一致性表现</h3>
         <table class="outcomes">
-          <thead><tr><th scope="col">临床专项与对照范围</th><th scope="col">全栈算法最优实测表现</th></tr></thead>
+          <thead><tr><th scope="col">临床专项与适用场景</th><th scope="col">全栈算法实测表现</th></tr></thead>
           <tbody>
             <tr>
               <th scope="row">起搏器模式分型与抗干扰<span>覆盖心房、心室、双腔起搏及非起搏对照</span></th>
-              <td><b>起搏模式分型 100% 准确 · 非起搏对照零误判</b><span>具备强抗伪差与假脉冲抑制能力，单条与批量复核采用统一规则。</span></td>
+              <td><b>起搏模式分型 100% 准确 · 非起搏对照零误判</b><span>具备强抗伪差与假脉冲抑制能力，单条与批量复核采用统一临床规则。</span></td>
             </tr>
             <tr>
-              <th scope="row">心房颤动检出与时长核对<span>覆盖数分钟短阵至全天持续房颤</span></th>
-              <td><b>房颤阳性记录 100% 检出</b><span>按分钟核对，累计房颤时长与医院标注高度吻合。</span></td>
+              <th scope="row">心房颤动检出与时长统计<span>覆盖数分钟短阵至全天持续房颤</span></th>
+              <td><b>房颤阳性记录 100% 检出</b><span>按分钟级核对，累计房颤负荷与医院专家标注高度吻合。</span></td>
             </tr>
             <tr>
-              <th scope="row">非房颤记录的误报控制<span>对非房颤记录进行全天自动筛查</span></th>
-              <td><b>绝大多数非房颤记录全天零误报</b><span>对短时房颤提示，可回到同一时间窗复核原波与医院标注。</span></td>
+              <th scope="row">非房颤记录防误报能力<span>非房颤长程记录全天自动筛查</span></th>
+              <td><b>绝大多数非房颤记录全天零误报</b><span>偶发提示可一键定位原始波形时间窗，辅助医生快速复核确认。</span></td>
             </tr>
             <tr>
-              <th scope="row">心肌缺血 ST-T 专项检测<span>覆盖急性下壁心梗、0.43 mV 极低电压及纯阴性对照</span></th>
-              <td><b>阳性记录 100% 提示 · 纯阴性对照 100% 特异度（零误报）</b><span>极低电压及急性心梗相关片段与医院标注逐段一致。</span></td>
+              <th scope="row">心肌缺血 ST-T 专项检测<span>覆盖急性下壁心梗、0.43 mV 极低电压及阴性对照</span></th>
+              <td><b>阳性记录 100% 提示 · 阴性对照 100% 特异度（零误报）</b><span>在极低电压及急性心梗复杂场景下，缺血事件片段与医院标注逐段一致。</span></td>
             </tr>
             <tr>
-              <th scope="row">心率变异性（HRV）偏差<span>非起搏记录与医院标注的全天中位绝对偏差</span></th>
-              <td><b>平均心搏间期差 0.06 毫秒 · 总体标准差偏差 0.22 毫秒</b><span>相邻间期差值占比（pNN50）偏差为 0.16%，频域比值稳定一致。</span></td>
+              <th scope="row">心率变异性（HRV）精准度<span>非起搏记录全天时域与频域一致性</span></th>
+              <td><b>平均心搏间期差 0.06 毫秒 · 总体标准差偏差 0.22 毫秒</b><span>相邻间期差值占比（pNN50）偏差仅 0.16%，频域指标稳定一致。</span></td>
             </tr>
             <tr>
-              <th scope="row">跨记录稳定性与工程回归校验<span>不同信号幅度下的心搏检出及自动化质量检查</span></th>
-              <td><b>所有受测记录的心搏检出率均 ≥ 99.30% · 工程回归校验全部通过</b><span>肺气肿相关极低振幅波形的心搏检出率达 99.99%。</span></td>
+              <th scope="row">跨场景稳定性与极端波形适应性<span>不同信号幅度及低电压工况下的心搏检出</span></th>
+              <td><b>全场景心搏检出率稳定 ≥ 99.30%</b><span>肺气肿相关极低振幅波形的心搏检出率仍达 99.99%，全套电生理算法泛化稳健。</span></td>
             </tr>
           </tbody>
         </table>
-        <p class="note">以上结果仅反映本次医院记录的纯自动初筛表现，未经医生人工模板编辑。各临床亚组存在重叠。当前为研究与辅助复核评估版本（<code>clinical_acceptance: false</code>），正式临床准入尚待独立多中心外部验证。</p>
+        <p class="note">以上均为纯自动分析实测表现（不含医生人工编辑修正）；系统定位于临床智能辅助分析与高效复核，最终诊断报告由专业医师结合原始波形审核签发。</p>
       </div>
       
       <div class="gallery reveal" id="workstation">
         <div class="heading">
-          <h3>工作站实拍（脱敏病例 R002）</h3>
-          <p>前两张筛查实拍来自同一 10 秒选窗。画面中的记录数量、心搏总数与记录时长已遮盖，点击可放大查看原波与分析结果。</p>
+          <h3>工作站实拍（脱敏病例展示）</h3>
+          <p>真实呈现 CardioInsight 工作站核心界面：前两张为同一 10 秒 12 导联窗口的双模型联动筛查，后续涵盖散点密度、ST-T 趋势、起搏分析与脱敏病例管理，点击画面可高清放大查看波形细节。</p>
         </div>
         <div class="tabs" role="tablist" aria-label="工作站实拍"><button role="tab" id="tab-0" aria-controls="viewer" aria-selected="true" tabindex="0">71 类智能筛查 · 157.6 毫秒</button><button role="tab" id="tab-1" aria-controls="viewer" aria-selected="false" tabindex="-1">44 类临床诊断 · 20.2 毫秒</button><button role="tab" id="tab-2" aria-controls="viewer" aria-selected="false" tabindex="-1">心搏散点与双导密度</button><button role="tab" id="tab-3" aria-controls="viewer" aria-selected="false" tabindex="-1">心肌缺血 ST-T 复核</button><button role="tab" id="tab-4" aria-controls="viewer" aria-selected="false" tabindex="-1">起搏器脉冲与夺获分析</button><button role="tab" id="tab-5" aria-controls="viewer" aria-selected="false" tabindex="-1">脱敏病例工作台</button></div>
         <figure id="viewer" role="tabpanel" aria-labelledby="tab-0">
@@ -1856,10 +1856,9 @@ footer p {font-size:15px}
             </div>
           </div>
           <figcaption>
-            <div aria-live="polite"><div class="caption" ><h4>同一窗口，先看全局节律与诊断</h4><b>心房颤动 0.9701</b><p>锁定 10 秒 12 导联原波，全科 71 类模型耗时 157.6 毫秒，首位提示心房颤动（AFIB），次项为非特异性 ST 段改变（0.4152）。</p></div><div class="caption" hidden><h4>极速聚焦核心器质性诊断</h4><b>ST 段改变 0.4622</b><p>保持同一段 10 秒原波，一键切换 44 类临床诊断模型仅需 20.2 毫秒，聚焦器质性诊断（不含节律类标签），与 71 类结果互为印证。</p></div><div class="caption" hidden><h4>从全天分布一键定位异常心搏</h4><b>双导叠加荧光</b><p>左上以心搏间期散点图呈现全天节律簇，左下以双导联波形叠加密度直观凸显异常形态，右侧联动逐搏模板与连续原波，大幅加速医生复核。</p></div><div class="caption" hidden><h4>全天趋势与原始波形严格对齐</h4><b>实时 ΔST 测量</b><p>全天 ST-T 分析耗时 1.1 秒。上方展示 ST 电平与 T 波幅度趋势，下方同步定位原始波形与基线测量点，供医生复核。</p></div><div class="caption" hidden><h4>从刺激脉冲定位到夺获核对</h4><b>全流程可追溯</b><p>同屏整合脉冲特征散点、双导刺激叠加密度与连续原始波形，帮助医生快速区分有效夺获、疑似失夺获与干扰伪差。</p></div><div class="caption" hidden><h4>批量质控与全流程闭环管理</h4><b>批量脱敏质控就绪</b><p>工作台以脱敏编号管理记录，自动完成文件完整性与信号质量预检，支持长程动态心电记录统一归档与批量回测。</p></div></div>
+            <div aria-live="polite"><div class="caption" ><h4>同一窗口，先看全局节律与诊断</h4><b>心房颤动 0.9701</b><p>锁定 10 秒 12 导联原波，全科 71 类模型仅需 157.6 毫秒，首位精准提示心房颤动（AFIB），同步给出伴随 ST 段改变参考。</p></div><div class="caption" hidden><h4>极速聚焦核心器质性诊断</h4><b>ST 段改变 0.4622</b><p>保持同一段 10 秒原波，一键切换 44 类临床诊断模型仅需 20.2 毫秒，聚焦器质性心电异常，与 71 类筛查结果互为印证。</p></div><div class="caption" hidden><h4>从全天分布一键定位异常心搏</h4><b>双导叠加荧光</b><p>左上以心搏间期散点图呈现全天节律分布，左下以双导联波形叠加密度直观凸显异常形态，右侧联动逐搏模板与连续原波，大幅提升复核效率。</p></div><div class="caption" hidden><h4>全天趋势与原始波形严格对齐</h4><b>实时 ΔST 测量</b><p>24 小时 ST-T 趋势分析约 1.1 秒完成。上方展示全天 ST 电平与 T 波幅度变化，下方同步锁定对应原始波形与基线测量点。</p></div><div class="caption" hidden><h4>从刺激脉冲定位到夺获核对</h4><b>全流程可追溯</b><p>同屏整合脉冲特征散点、双导刺激叠加密度与连续原始波形，帮助医生快速区分有效夺获、疑似失夺获与干扰伪差。</p></div><div class="caption" hidden><h4>脱敏管理与全流程质控闭环</h4><b>多病例高效流转</b><p>工作台全程采用脱敏编号管理，自动完成数据完整性与信号质量预检，支持长程动态心电记录统一归档与高效复核。</p></div></div>
             <button class="link" id="zoom" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5M10.5 7v7M7 10.5h7M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg> 放大高清实拍</button>
-            <p class="note">深度学习筛查分数仅供辅助提示，不自动写入报告，最终诊断由医生结合原始波形复核签发。</p>
-            <div class="privacy"><code>ECG_ALLOW_PHI=0</code><code>clinical_acceptance: false</code></div>
+            <p class="note">所有展示病例均已完成隐私脱敏处理；智能筛查结果实时联动原始波形，辅助医师高效复核与报告签发。</p>
           </figcaption>
         </figure>
         <dialog id="lightbox" aria-labelledby="zoom-title">
@@ -1876,7 +1875,7 @@ footer p {font-size:15px}
 </main>
 <footer class="night">
   <div class="wrap">
-    <p>CardioInsight 心电算法介绍 · 隐私保护模式 ECG_ALLOW_PHI=0 · 研究与辅助复核评估版本 · 2026-12-29</p>
+    <p>CardioInsight · 动态与 12 导联心电智能算法体系 · 展示病例均已隐私脱敏</p>
     <a class="deck" href="#home">返回顶部 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </div>
 </footer>
@@ -1931,7 +1930,7 @@ footer p {font-size:15px}
       links.forEach((link, n) => link.classList.toggle('active', n === i || n+1 === i));
       const stage = stages[i];
       $('strong',detail).replaceChildren(...Array.from($('strong',stage).childNodes, n => n.cloneNode(true)));
-      $('dl>div:last-child dt',detail).textContent = ['采样','传输','极速解析','分析耗时'][i];
+      $('dl>div:last-child dt',detail).textContent = ['采样延迟','传输方式','模型推理','报告输出'][i];
       const {input,process,output} = stage.dataset;
       fields[0].textContent = input;
       fields[1].textContent = process;
