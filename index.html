@@ -700,6 +700,16 @@ footer p {font-size:15px}
             <circle r="5" fill="none" stroke="#FFF1D1" stroke-width=".7"/>
             <path d="M-9 6Q-3 15 7 8" fill="none" stroke="#FFDFA4"/>
           </g>
+          <path id="patch-clover" d="M0-69C17-69 30-79.5 48-78.5 67-77.5 78-62 76-41 74-23 64-15 64 0 64 15 74 23 76 41 78 62 67 77.5 48 78.5 30 79.5 17 69 0 69-17 69-30 79.5-48 78.5-67 77.5-78 62-76 41-74 23-64 15-64 0-64-15-74-23-76-41-78-62-67-77.5-48-78.5-30-79.5-17-69 0-69Z"/>
+          <radialGradient id="patch-ivory" cx=".38" cy=".34" r=".72">
+            <stop stop-color="#FFFFFF"/><stop offset=".38" stop-color="#F6F3EC"/><stop offset=".76" stop-color="#E7E2D6"/><stop offset="1" stop-color="#CFC9BC"/>
+          </radialGradient>
+          <linearGradient id="patch-skirt" x1="0" y1=".55" x2="1" y2=".45">
+            <stop stop-color="#8A857C"/><stop offset=".24" stop-color="#BDB8AE"/><stop offset=".52" stop-color="#9A958C"/><stop offset=".76" stop-color="#6B6760"/><stop offset="1" stop-color="#A6A197"/>
+          </linearGradient>
+          <linearGradient id="patch-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#D4BC96"/><stop offset=".55" stop-color="#BC9F76"/><stop offset="1" stop-color="#9B7F58"/>
+          </linearGradient>
           <path id="signal-path" pathLength="100" d="M1 24H23Q28 17 33 24H42L46 29 51 6 57 39 62 24H68Q76 12 84 24H111"/>
         </defs>
       </svg>
@@ -748,11 +758,15 @@ footer p {font-size:15px}
                       <circle r="24" opacity=".85"/><circle r="32" opacity=".42"/>
                       <circle class="heart-wave" r="27"/>
                     </g>
-                    <rect x="-19" y="-7" width="38" height="16" rx="8" fill="#0D1929" opacity=".65"/>
-                    <rect x="-19" y="-8" width="38" height="15" rx="7.5" fill="url(#porcelain)"/>
-                    <circle cx="-14" r="2.6" fill="url(#brass)"/><circle cx="14" r="2.6" fill="url(#brass)"/>
-                    <rect x="-10" y="-7" width="20" height="13" rx="5" fill="url(#graphite)"/>
-                    <path d="M-6 0H-3L-1 -4 1 3 3 0H6" stroke="#98E1D6" stroke-width="1.1" fill="none"/>
+                    <g transform="scale(.18 .17)">
+                      <use href="#patch-clover" y="14" fill="#0D1929" opacity=".55"/>
+                      <use href="#patch-clover" y="7" fill="url(#patch-skirt)"/>
+                      <use href="#patch-clover" fill="url(#patch-ivory)" stroke="#D5CFC3" stroke-width="3"/>
+                      <rect x="-9" y="-45" width="18" height="7" rx="3.5" fill="#36A997"/>
+                      <rect x="-18" y="-32" width="36" height="11" rx="5.5" fill="url(#patch-gold)"/>
+                      <rect x="33" y="-54" width="22" height="35" rx="11" fill="url(#patch-gold)"/>
+                      <rect x="38" y="-48" width="12" height="23" rx="6" fill="#5D7B7E"/>
+                    </g>
                   </g>
                   <g transform="translate(85 132) scale(.48 .68)"><use href="#live-strip"/></g>
                 </svg>
@@ -784,45 +798,47 @@ footer p {font-size:15px}
               <span class="ground"></span>
               <span class="suspended">
                 <svg viewBox="0 0 240 220" aria-hidden="true">
-                  <defs>
-                    <path id="patch-pad" d="M-109 0C-109-25-90-44-66-44Q-32-41 0-48Q32-41 66-44C90-44 109-25 109 0S90 44 66 44Q32 41 0 48Q-32 41-66 44C-90 44-109 25-109 0Z"/>
-                    <rect id="patch-core" x="-56" y="-43" width="112" height="86" rx="29"/>
-                  </defs>
-                  <g transform="matrix(.94 -.36 .48 .68 120 138)">
-                    <use href="#patch-pad" y="5" fill="#7A91A4"/>
-                    <use href="#patch-pad" y="2" fill="url(#steel)"/>
-                    <use href="#patch-pad" fill="url(#porcelain)" stroke="#A9B7C6" stroke-width="1"/>
-                    <use href="#patch-pad" transform="scale(.96 .89)" fill="none" stroke="#96AEB8" stroke-dasharray="2 3"/>
-                    <use href="#patch-core" fill="#8095A5" opacity=".35"/>
+                  <!-- Sculpted four-lobed pearl-ivory ECG patch matching the actual hardware form factor. -->
+                  <g transform="matrix(.74 .27 -.60 .40 120 130)"><use href="#patch-clover" fill="#3B4958" opacity=".16"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 126.5)"><use href="#patch-clover" fill="#68645D"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 125)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 123.5)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 122)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 120.5)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 119)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 117.5)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 116)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 114.5)"><use href="#patch-clover" fill="url(#patch-skirt)"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 113)"><use href="#patch-clover" fill="#CBC5B9"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 111.5)"><use href="#patch-clover" fill="#D5D0C5"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 110)"><use href="#patch-clover" fill="#E0DBD1"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 108.5)"><use href="#patch-clover" fill="#E8E3D9"/></g>
+                  <g transform="matrix(.74 .27 -.60 .40 120 107)">
+                    <use href="#patch-clover" fill="url(#patch-ivory)" stroke="#D4CFC4" stroke-width=".9"/>
+                    <use href="#patch-clover" transform="scale(.92 .92)" fill="#FAF8F2" opacity=".48"/>
+                    <!-- Soft sculpted ceramic shoulder reflections -->
+                    <path d="M-67 28C-71 49-62 67-42 71M-57-56C-44-72-24-73-9-66M14 68C32 75 54 73 65 55" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" opacity=".32"/>
+                    <path d="M-66 31C-69 49-61 65-43 69M-55-54C-43-69-25-71-11-65M17 67C33 73 52 71 63 55" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".72"/>
+                    <path d="M-38 69C-23 71-11 65 0 65C14 65 26 72 44 70" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+                    <path d="M52-71C66-66 72-52 69-34" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity=".42"/>
+                    <!-- Upper-center teal status LED and champagne-gold accent bar -->
+                    <rect x="-8" y="-44" width="16" height="6" rx="3" fill="#2F9A89"/>
+                    <rect class="pilot" x="-7.2" y="-43.3" width="14.4" height="4.6" rx="2.3" fill="#4DC8B4"/>
+                    <rect x="-16" y="-31.5" width="32" height="10" rx="5" fill="#9D835E" opacity=".55"/>
+                    <rect x="-16" y="-32.5" width="32" height="10" rx="5" fill="url(#patch-gold)" stroke="#DFCBA8" stroke-width=".7"/>
+                    <!-- Subtle engraved CardioInsight wave in the center -->
+                    <g transform="translate(-31 8) scale(.62 .76)" opacity=".72">
+                      <use href="#ecg-strip" stroke="#0A4E52" stroke-width="2.2"/>
+                      <use href="#ecg-strip" class="sweep" stroke="#C8A870" stroke-width="2.8"/>
+                    </g>
+                    <text x="0" y="29" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing=".4" fill="#5D6D72" opacity=".72">CardioInsight</text>
+                    <!-- Upper-right recessed gold-rimmed USB-C / magnetic port -->
+                    <rect x="33.5" y="-54" width="23.5" height="36" rx="11.8" fill="#CBC5B8" opacity=".6"/>
+                    <rect x="35" y="-52.5" width="20.5" height="33" rx="10.2" fill="url(#patch-gold)" stroke="#8E7554" stroke-width="1"/>
+                    <rect x="38.2" y="-49" width="14.1" height="26" rx="7" fill="#88A5A7" stroke="#536E71" stroke-width="1"/>
+                    <rect x="41.2" y="-45.2" width="8.1" height="18.4" rx="4" fill="#1C2B36"/>
+                    <rect x="44.2" y="-42.2" width="2.1" height="12.4" rx="1" fill="#738A9B"/>
                   </g>
-                  <g transform="matrix(.94 -.36 .48 .68 120 124)">
-                    <use href="#patch-pad" y="5" fill="#5F7585"/>
-                    <use href="#patch-pad" y="2" fill="url(#steel)"/>
-                    <use href="#patch-pad" fill="url(#porcelain)" stroke="#97ACBA" stroke-width=".9"/>
-                    <use href="#patch-pad" transform="scale(.945 .87)" fill="none" stroke="#B8C3D2" stroke-width="1.5"/>
-                    <path d="M-70-33H70M-70 33H70" stroke="#fff" stroke-width="1.5" opacity=".8"/>
-                    <use href="#contact" x="-81"/><use href="#contact" x="81"/>
-                    <use href="#patch-core" x="4" y="6" fill="#435971" opacity=".35"/>
-                    <use href="#patch-core" fill="#40556A" stroke="#F8F9FA" stroke-width="5"/>
-                  </g>
-                  <g transform="matrix(.94 -.36 .48 .68 120 115)">
-                    <use href="#patch-core" fill="url(#bevel)" stroke="#101A2D" stroke-width="2"/>
-                    <use href="#patch-core" y="-2" fill="url(#graphite)" stroke="url(#brass)" stroke-width="2"/>
-                  </g>
-                  <path d="M65 104L72 117Q76 126 98 132L161 105Q180 95 176 82L172 78 163 81Z" fill="url(#bevel)"/>
-                  <g transform="matrix(.94 -.36 .48 .68 120 97)">
-                    <use href="#patch-core" y="6" fill="url(#bevel)"/>
-                    <use href="#patch-core" fill="url(#graphite)" stroke="#24364B"/>
-                    <use href="#patch-core" transform="scale(.967 .956)" fill="none" stroke="url(#steel)" stroke-width="1.3"/>
-                    <use href="#patch-core" transform="scale(.904 .871)" fill="none" stroke="#0B1626"/>
-                    <path d="M-48-14Q-47-34-26-35H21L-41 27Q-51 19-48-14" fill="#B8C3D2" opacity=".1"/>
-                    <rect x="-40" y="-15" width="80" height="31" rx="8" fill="#0C182A" stroke="#627890"/>
-                    <use href="#live-strip" transform="translate(-35 1) scale(.67 .92)"/>
-                    <circle class="pilot" cx="-30" cy="-24" r="2.4" fill="#94E1CF"/>
-                    <text x="-22" y="-21" font-size="9" font-weight="600" fill="#F4F0E8">CardioInsight</text>
-                    <path d="M-13 25H13" stroke="url(#brass)" stroke-linecap="round" stroke-width="3"/>
-                  </g>
-                  <path d="M104 132L110 130M114 128L120 126M124 124L130 122" stroke="#C8A870" stroke-width="2" stroke-linecap="round"/>
                 </svg>
               </span>
             </span>
