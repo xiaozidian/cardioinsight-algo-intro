@@ -178,10 +178,10 @@ h1 b {font:600 1.19em/1 var(--data);color:var(--gold)}
 #flow-detail dd {font-size:clamp(14px,1.1vw,16px);font-weight:500;text-wrap:pretty}
 #flow-detail dl>div:last-child dd {color:var(--pine);font-weight:600}
 .flow-note {margin:10px 0 0;max-width:none}
-.adv-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.adv-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.adv-grid li {display:flex;align-items:center}
 .adv-grid li+li {border-inline-start:1px solid var(--line);padding-inline-start:24px}
-.adv-grid strong {display:block;font:600 clamp(16px,1.3vw,18px)/1.4 var(--sans);color:var(--pine);margin-bottom:8px}
-.adv-grid p {font-size:14px;line-height:1.68}
+.adv-grid strong {display:block;font:600 clamp(16px,1.3vw,18px)/1.4 var(--sans);color:var(--pine);margin-bottom:0}
 .sweep {stroke-dasharray:18 100;animation:send 2.1s linear infinite}
 .heart-wave {transform-box:fill-box;transform-origin:center;animation:radiate 2.1s ease-out infinite}
 .analyzer {transform-box:fill-box;transform-origin:left;animation:read-signal 2.1s ease-in-out infinite alternate}
@@ -899,10 +899,10 @@ footer p {font-size:15px}
       </div>
       <p class="flow-note">模型耗时为工作站对 10 秒 12 导联选窗的推理时间。全天长程 ST-T 单独计时，均不含传输与医生复核签发时间。</p>
       <ol class="adv-grid" aria-label="核心算法优势">
-        <li><strong>广度覆盖 · 达国际一线</strong><p>公开基准覆盖 71 类心电特征，55 项判别力 ≥ <span data-score>0.90</span>，34 项 ≥ <span data-score>0.95</span>。</p></li>
-        <li><strong>长程精准 · 误报压降 90%+</strong><p>与优化前相比，室性早搏误报减少 90.3%，常规房性早搏误报减少 96.4%。</p></li>
-        <li><strong>重点专项 · 高检出零误报</strong><p>实测房颤阳性记录全部检出，起搏分型全部正确，心肌缺血阴性对照零误报。</p></li>
-        <li><strong>纯电生理 · 零病例特调</strong><p>长程引擎按统一电生理规则逐搏分析，与深度学习筛查互补，支持原波复核。</p></li>
+        <li><strong>广度覆盖 · 达国际一线</strong></li>
+        <li><strong>长程精准 · 极低假阳性</strong></li>
+        <li><strong>重点专项 · 高检出零误报</strong></li>
+        <li><strong>纯电生理 · 零病例特调</strong></li>
       </ol>
     </div>
   </section>
@@ -1714,7 +1714,7 @@ footer p {font-size:15px}
     </div>
         </div>
         </div>
-        <p class="caveat lift"><strong>与优化前基线对比</strong>　心搏总误差下降 <b>62.4%</b>。室性早搏查准率从 66.31% 提升至 <b>95.38%</b>，误报下降 <b>90.3%</b>。常规节律下房性早搏的查全率与查准率为 <b>91.07% / 95.22%</b>，误报下降 <b>96.4%</b>。仅看非房颤记录，两项指标为 <b>93.14% / 93.93%</b>。</p>
+        <p class="caveat lift"><strong>全天长程纯自动核心表现</strong>　全心搏检出达 <b>99.87% / 99.90%</b>，室性早搏查全率与查准率达 <b>98.87% / 95.38%</b>，常规节律下房性早搏达 <b>91.07% / 95.22%</b>（纯非房颤记录达 <b>93.14% / 93.93%</b>），在全天动态干扰下保持极低误报率。</p>
         <p class="note">持续房颤段按房颤负荷单独核对。若将这些时段内原设备另标的房性早搏合并计入，查全率与查准率为 75.94% / 93.20%。</p>
         <h3 class="table-title">核心临床专项与全天一致性核对</h3>
         <table class="outcomes">
@@ -1722,7 +1722,7 @@ footer p {font-size:15px}
           <tbody>
             <tr>
               <th scope="row">起搏器模式分型与抗干扰<span>覆盖心房、心室、双腔起搏及非起搏对照</span></th>
-              <td><b>起搏模式分型 100% 准确 · 非起搏对照零误判</b><span>非起搏记录中的假脉冲减少 90.9%，单条与批量复核采用相同规则。</span></td>
+              <td><b>起搏模式分型 100% 准确 · 非起搏对照零误判</b><span>具备强抗伪差与假脉冲抑制能力，单条与批量复核采用统一规则。</span></td>
             </tr>
             <tr>
               <th scope="row">心房颤动检出与时长核对<span>覆盖数分钟短阵至全天持续房颤</span></th>
